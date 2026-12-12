@@ -85,3 +85,17 @@ fig2 <- ggplot(batsmen, aes(x = SR, y = Avg, colour = speed)) +
 ggsave("fig2_average_vs_strike_rate.png", plot = fig2,
        width = 8, height = 5, dpi = 300, bg = "white")
 
+# Hypothesis test ---------------------------------------------------------------
+# H0: the proportion averaging 30+ is the same in both groups
+# H1: the proportions differ. Chi-squared test of independence, alpha = 0.05
+test_result <- chisq.test(speed_table)
+print(test_result)
+
+cat("Expected counts (all should be 5 or more):\n")
+print(round(test_result$expected, 1))
+
+if (test_result$p.value < 0.05) {
+  cat("\nThe p-value is below 0.05, so H0 is rejected.\n")
+} else {
+  cat("\nThe p-value is not below 0.05, so H0 is not rejected.\n")
+}
