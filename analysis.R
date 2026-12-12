@@ -31,3 +31,16 @@ batsmen <- batsmen %>%
          average_band = factor(average_band,
                                levels = c("Average 30 or more", "Average below 30")))
 
+# Contingency table (supplementary table) -------------------------------------
+speed_table <- table(Strike_rate_group = batsmen$speed,
+                     Batting_average = batsmen$average_band)
+print(addmargins(speed_table))
+
+# Share of each group averaging 30 or more
+group_summary <- batsmen %>%
+  group_by(speed) %>%
+  summarise(batsmen = n(),
+            avg_30_plus = sum(Avg >= 30),
+            percent = round(100 * avg_30_plus / batsmen, 1))
+print(group_summary)
+
