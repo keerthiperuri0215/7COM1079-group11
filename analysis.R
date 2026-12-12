@@ -18,3 +18,16 @@ batsmen <- batsmen %>%
 cat("Batsmen in the data:", nrow(batsmen), "\n")
 cat("Missing values:", sum(is.na(batsmen)), "\n\n")
 
+# Build the two groups --------------------------------------------------------
+# Scoring speed: split at the median strike rate
+# Consistency: batting average of 30 or more
+sr_median <- median(batsmen$SR)
+cat("Median strike rate:", sr_median, "\n\n")
+
+batsmen <- batsmen %>%
+  mutate(speed = if_else(SR >= sr_median, "Faster scorers", "Slower scorers"),
+         speed = factor(speed, levels = c("Faster scorers", "Slower scorers")),
+         average_band = if_else(Avg >= 30, "Average 30 or more", "Average below 30"),
+         average_band = factor(average_band,
+                               levels = c("Average 30 or more", "Average below 30")))
+
