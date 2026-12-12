@@ -1,0 +1,10 @@
+5bc7d8f | Udaysai Suryadevara | 2026-12-12 | Add instructions for running the analysis
+795e60f | ShanjayKhanna Venkatmurthi | 2026-12-12 | Add project summary to README
+5b4680b | AnnieNishita Irudhaya Maran | 2026-12-12 | Add Rscript.log and figures
+79f8766 | Abinaya Ambigapathy | 2026-12-12 | Add chi-squared test
+4ffefe8 | Udaysai Suryadevara | 2026-12-12 | Add bar chart and scatter plot
+f7a8ab1 | ShanjayKhanna Venkatmurthi | 2026-12-12 | Add contingency table and group summary
+0930548 | AnnieNishita Irudhaya Maran | 2026-12-12 | Build strike rate and average groups
+377b602 | Abinaya Ambigapathy | 2026-12-12 | Read data and fix team code
+fde229a | Peruri Keerthi Priya | 2026-12-12 | Add dataset ds099
+19fd3a9 | Peruri Keerthi Priya | 2026-12-12 | Initial commit
